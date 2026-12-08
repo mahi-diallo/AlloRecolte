@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AlloRécolte — Prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--g:#1d4a38;--g2:#2f7a58;--m:#e3a817;--bg:#f2f6f1;--c:#fff;--t:#17241d;--mu:#5c6b62;--r:#c4452d;--b:#d5ded6}
+@media(prefers-color-scheme:dark){:root{--bg:#101a15;--c:#18261f;--t:#e8f0ea;--mu:#9bb0a3;--b:#2b3c33;--g:#7ccfa3;--g2:#4fa77b}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Georgia,'Times New Roman',serif;background:var(--bg);color:var(--t)}
+h1,h2,h3,button,label,nav,.sans{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#1d4a38;color:#fff;padding:20px 16px 0}
+header h1{margin:0;font-size:1.7rem;letter-spacing:-.02em}header p{margin:4px 0 14px;color:#cfe3d6;max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1000px;margin:auto}
+nav button{background:none;border:0;color:#cfe3d6;padding:10px 14px;font-size:.95rem;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:var(--m)}
+.wrap{max-width:1000px;margin:auto}header .wrap{max-width:1000px}
+main{max-width:1000px;margin:auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+h2{margin:0 0 8px;font-size:1.25rem}h3{margin:0 0 6px;font-size:1rem}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--b);border-radius:6px;background:var(--bg);color:var(--t);font:inherit}
+button.p{background:var(--g2);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:600;cursor:pointer;margin-top:12px}
+button.s{background:none;border:1px solid var(--b);color:var(--t);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--m);outline-offset:1px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font:600 .75rem system-ui;color:#fff}
+.ok{background:#2f7a58}.ko{background:var(--r)}.wa{background:#b57f00}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.kpi div{flex:1;min-width:120px;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px}
+.kpi b{display:block;font:700 1.6rem system-ui}.kpi span{color:var(--mu);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--b)}
+.scroll{overflow-x:auto}
+.phone{width:290px;margin:auto;background:#0e1511;border-radius:34px;padding:16px 12px;box-shadow:0 8px 30px #0004}
+.scr{background:#cfe8c9;color:#0d1a10;font:14px/1.45 ui-monospace,Menlo,monospace;border-radius:8px;min-height:250px;padding:10px;white-space:pre-wrap}
+.phone input{margin-top:10px;background:#fff;color:#000}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.keys button{background:#2a3830;color:#fff;border:0;border-radius:6px;padding:8px;font-size:1rem;cursor:pointer}
+.res{border-left:5px solid var(--m);padding-left:12px;margin-top:14px}
+.bar{height:8px;background:var(--b);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g2)}
+img.pv{max-width:100%;max-height:240px;border-radius:8px;margin-top:10px}
+.note{font-size:.82rem;color:var(--mu)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#17241d;color:#fff;padding:10px 16px;border-radius:8px;font:.9rem system-ui;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>AlloRécolte</h1>
+<p>Diagnostic IA, mutualisation du matériel et voix locale pour les producteurs de Ndiédieng. Prototype de démonstration — JDL 2026.</p>
+<nav role="tablist" id="nav"></nav></div></header>
+<main>
+
+<section id="accueil" class="on">
+<div class="kpi"><div><b>89 %</b><span>des producteurs subissent des pertes après récolte</span></div><div><b>139</b><span>GIE à coordonner</span></div><div><b>55</b><span>ouvrages hydrauliques suivis</span></div><div><b>499</b><span>fiches du SITI</span></div></div>
+<div class="grid">
+<div class="card"><h2>Un canal pour chacun</h2><p>Téléphone à touches : code USSD ou serveur vocal en wolof/sérère. Smartphone : photo via WhatsApp ou web. Agents du BEL : tableau de bord.</p></div>
+<div class="card"><h2>Comment tester</h2><p><b>Téléphone USSD</b> : composez *123# comme un producteur.<br><b>Diagnostic</b> : envoyez une photo de plante.<br><b>Réservations</b> : stockage, matériel, transport.<br><b>Ouvrages (BEL)</b> : alertes de pannes.</p></div>
+<div class="card"><h2>À propos des données</h2><p class="note">Toutes les données sont fictives et enregistrées dans votre navigateur. Le diagnostic est simulé : en production, un modèle de vision (ex. PlantVillage affiné sur les cultures locales) remplace la simulation. La voix utilise la synthèse du navigateur en français ; le wolof et le sérère nécessiteront un moteur TTS dédié.</p><button class="s" onclick="resetAll()">Réinitialiser la démo</button></div>
+</div></section>
+
+<section id="ussd"><div class="grid">
+<div class="phone"><div class="scr" id="scr"></div>
+<input id="uin" placeholder="Votre réponse" inputmode="numeric" aria-label="Réponse USSD">
+<div class="keys"><button onclick="usend()" style="grid-column:span 2;background:#2f7a58">Envoyer</button><button onclick="ustart()">Reset</button></div></div>
+<div class="card"><h2>Simulateur USSD / SVI</h2><p>Le même parcours est accessible par appel vocal (touches DTMF) : l’appelant entend les menus en wolof ou sérère et valide avec le clavier.</p>
+<button class="s" onclick="speak(document.getElementById('scr').textContent)">Écouter l’écran (SVI)</button>
+<p class="note">Essayez : *123# → 3 (signaler une panne) puis consultez l’onglet Ouvrages. Ou 2 → réserver du stockage.</p></div></div></section>
+
+<section id="diag"><div class="grid">
+<div class="card"><h2>Diagnostic par photo</h2>
+<label for="crop">Culture</label><select id="crop"></select>
+<label for="photo">Photo de la plante ou des graines</label><input type="file" id="photo" accept="image/*" capture="environment">
+<img id="pv" class="pv" alt="" hidden>
+<button class="p" onclick="analyse()">Analyser la photo</button></div>
+<div class="card" id="dres"><h2>Résultat</h2><p class="note">Le diagnostic et le traitement apparaîtront ici, avec lecture à voix haute.</p></div></div></section>
+
+<section id="resa"><div class="grid">
+<div class="card"><h2>Nouvelle réservation</h2>
+<form id="rf"><label for="rt">Service</label><select id="rt"><option value="stock">Stockage (magasin / chambre froide solaire)</option><option value="mat">Matériel agricole</option><option value="trans">Transport groupé vers le Louma</option></select>
+<label for="rw">Producteur / GIE</label><input id="rw" required placeholder="ex. GIE Jappo Ndiédieng">
+<label for="ri" id="ril">Ressource</label><select id="ri"></select>
+<label for="rd">Date</label><input type="date" id="rd" required>
+<label for="rq" id="rql">Quantité</label><input type="number" id="rq" min="1" value="100" required>
+<button class="p">Réserver</button></form></div>
+<div class="card"><h2>Réservations</h2><div class="scroll"><table><thead><tr><th>Service</th><th>Qui</th><th>Date</th><th>Qté</th><th></th></tr></thead><tbody id="rl"></tbody></table></div></div></div></section>
+
+<section id="ouv">
+<div class="kpi" id="ok"></div>
+<div class="card"><h2>Tableau de bord BEL / Mairie</h2>
+<div class="scroll"><table><thead><tr><th>Ouvrage</th><th>Village</th><th>Type</th><th>État</th><th>Action</th></tr></thead><tbody id="ol"></tbody></table></div>
+<p class="note">Les alertes arrivent par SMS, appel vocal ou USSD. 12 ouvrages affichés sur 55.</p></div>
+<div class="card"><h2>Journal des alertes</h2><div id="log" class="note">Aucune alerte.</div></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[["accueil","Accueil"],["ussd","Téléphone USSD"],["diag","Diagnostic photo"],["resa","Réservations"],["ouv","Ouvrages (BEL)"]];
+$("nav").innerHTML=tabs.map(([k,l],i)=>`<button role="tab" aria-selected="${i==0}" data-k="${k}">${l}</button>`).join("");
+$("nav").onclick=e=>{const k=e.target.dataset.k;if(!k)return;go(k)};
+function go(k){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==k));document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k==k));if(k=="ouv")rOuv();if(k=="resa")rRes()}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2800)}
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+function resetAll(){try{localStorage.clear()}catch{};location.reload()}
+function speak(t){if(!("speechSynthesis" in window))return toast("Synthèse vocale indisponible");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";speechSynthesis.speak(u)}
+
+/* ---- Données ---- */
+const CROPS=["Oignon","Tomate","Piment","Aubergine","Arachide"];
+$("crop").innerHTML=CROPS.map(c=>`<option>${c}</option>`).join("");
+const DIS={
+Oignon:[["Mildiou de l’oignon",.91,"Taches pâles allongées, feuillage qui jaunit et s’affaisse.","Retirer et brûler les feuilles atteintes. Espacer l’arrosage. Appliquer un fongicide cuprique le matin, puis répéter après 7 jours."],["Thrips",.84,"Stries argentées sur les feuilles, pointes qui sèchent.","Arroser en début de journée, éliminer les mauvaises herbes, utiliser un savon insecticide ou du neem."]],
+Tomate:[["Mildiou de la tomate",.93,"Taches brun foncé huileuses sur feuilles et fruits.","Supprimer les plants très atteints. Ne pas mouiller le feuillage. Traiter à la bouillie bordelaise avant la pluie."],["Flétrissement bactérien",.81,"Plant qui se fane en journée et reprend la nuit.","Arracher le plant et ne pas replanter de tomate à cet endroit pendant 2 saisons. Désinfecter les outils."]],
+Piment:[["Anthracnose",.88,"Taches creuses noires sur les fruits mûrs.","Récolter à temps, éviter les fruits au sol, traiter avec un fongicide autorisé et sécher avant stockage."]],
+Aubergine:[["Flétrissement de l’aubergine",.82,"Feuilles basses jaunes, tiges brunes à l’intérieur.","Rotation avec une céréale, drainage correct, arracher les plants touchés."]],
+Arachide:[["Cercosporiose",.9,"Petites taches brunes entourées d’un halo jaune.","Semer des variétés tolérantes, rotation des cultures, sécher les gousses au soleil avant stockage pour éviter l’aflatoxine."]]};
+const STOCK=["Magasin communal — 40 t","Magasin GIE Ndiédieng — 15 t","Chambre froide solaire (prévue) — 8 t"];
+const MAT=["Motoculteur","Batteuse","Moulin à mil"];
+const TRANS=["Camionnette 3 t — Louma de jeudi","Charrette groupée — Louma de jeudi"];
+const OPT={stock:STOCK,mat:MAT,trans:TRANS},LAB={stock:"Stockage",mat:"Matériel",trans:"Transport"};
+
+/* ---- Diagnostic ---- */
+let seed=0;
+$("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;seed=f.size;const p=$("pv");p.src=URL.createObjectURL(f);p.hidden=false;p.alt="Photo envoyée"};
+function analyse(){
+ if(!$("photo").files[0])return toast("Ajoutez d’abord une photo");
+ const c=$("crop").value,l=DIS[c],d=l[seed%l.length],conf=Math.min(.97,d[1]+(seed%7)/100);
+ $("dres").innerHTML="<h2>Analyse en cours…</h2><div class='bar'><i style='width:60%'></i></div>";
+ setTimeout(()=>{
+  const txt=`Culture : ${c}. Maladie probable : ${d[0]}. ${d[2]} Traitement conseillé : ${d[3]}`;
+  $("dres").innerHTML=`<h2>${d[0]}</h2><p class="sans">Confiance : ${Math.round(conf*100)} %</p><div class="bar"><i style="width:${conf*100}%"></i></div>
+  <div class="res"><h3>Ce que l’on observe</h3><p>${d[2]}</p><h3>Que faire</h3><p>${d[3]}</p></div>
+  <button class="p" id="lis">Écouter le conseil</button> <button class="s" id="snd">Envoyer au BEL</button>
+  <p class="note">Simulation. Les conseils doivent être validés par un agent agricole avant usage.</p>`;
+  $("lis").onclick=()=>speak(txt);$("snd").onclick=()=>{log(`Diagnostic ${d[0]} (${c}) transmis au BEL`);toast("Transmis au BEL")};speak(txt);
+ },1200)}
+
+/* ---- Réservations ---- */
+function fillRi(){const t=$("rt").value;$("ri").innerHTML=OPT[t].map(x=>`<option>${x}</option>`).join("");$("rql").textContent=t=="stock"?"Quantité (kg)":t=="mat"?"Durée (heures)":"Nombre de lots (sacs)"}
+$("rt").onchange=fillRi;fillRi();
+$("rd").min=new Date().toISOString().slice(0,10);
+let RES=load("res",[{t:"stock",w:"GIE Jappo",i:STOCK[0],d:"2026-12-22",q:800}]);
+$("rf").onsubmit=e=>{e.preventDefault();const r={t:$("rt").value,w:$("rw").value,i:$("ri").value,d:$("rd").value,q:+$("rq").value};
+ if(r.t=="mat"&&RES.some(x=>x.t=="mat"&&x.i==r.i&&x.d==r.d))return toast("Ce matériel est déjà réservé à cette date");
+ RES.push(r);save("res",RES);rRes();log(`Réservation ${LAB[r.t]} : ${r.i} pour ${r.w}`);toast("Réservation enregistrée");$("rf").reset();fillRi()};
+function rRes(){$("rl").innerHTML=RES.map((r,i)=>`<tr><td>${LAB[r.t]}<br><span class="note">${r.i}</span></td><td>${esc(r.w)}</td><td>${r.d}</td><td>${r.q}</td><td><button class="s" onclick="RES.splice(${i},1);save('res',RES);rRes()">Annuler</button></td></tr>`).join("")||"<tr><td colspan=5>Aucune réservation.</td></tr>"}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+/* ---- Ouvrages ---- */
+const OUV0=[["Forage F-01","Ndiédieng","Forage"],["Forage F-02","Ndjigane Sérère","Forage"],["Pompe solaire PS-01","Ndjigane Sérère","Pompage solaire"],["Forage F-03","Keur Mbaye","Forage"],["Puits P-04","Ndiédieng","Puits"],["Forage F-05","Thiaré","Forage"],["Pompe solaire PS-02","Ndiédieng","Pompage solaire"],["Bassin B-01","Keur Mbaye","Bassin"],["Forage F-06","Ngoye","Forage"],["Puits P-07","Thiaré","Puits"],["Forage F-08","Ndiémane","Forage"],["Pompe solaire PS-03","Ngoye","Pompage solaire"]].map((o,i)=>({n:o[0],v:o[1],t:o[2],s:i==3?"panne":"ok"}));
+let OUV=load("ouv",OUV0),LOG=load("log",[]);
+function log(m){LOG.unshift(new Date().toLocaleString("fr-FR")+" — "+m);LOG=LOG.slice(0,15);save("log",LOG);$("log").innerHTML=LOG.join("<br>")}
+function rOuv(){const p=OUV.filter(o=>o.s=="panne").length;
+ $("ok").innerHTML=`<div><b>${OUV.length-p}</b><span>en service</span></div><div><b style="color:var(--r)">${p}</b><span>en panne</span></div><div><b>${Math.round((OUV.length-p)/OUV.length*100)} %</b><span>disponibilité</span></div>`;
+ $("ol").innerHTML=OUV.map((o,i)=>`<tr><td>${o.n}</td><td>${o.v}</td><td>${o.t}</td><td><span class="tag ${o.s=="ok"?"ok":"ko"}">${o.s=="ok"?"En service":"En panne"}</span></td><td><button class="s" onclick="tog(${i})">${o.s=="ok"?"Signaler panne":"Marquer réparé"}</button></td></tr>`).join("");
+ $("log").innerHTML=LOG.join("<br>")||"Aucune alerte."}
+function tog(i){const o=OUV[i];o.s=o.s=="ok"?"panne":"ok";save("ouv",OUV);log(`${o.n} (${o.v}) : ${o.s=="ok"?"remis en service":"panne signalée"}`);rOuv()}
+
+/* ---- USSD ---- */
+let st="";const M="AlloRécolte\n1. Diagnostic maladie\n2. Réserver (stock/matériel/transport)\n3. Signaler une panne\n4. Langue (Wolof/Sérère)\n0. Quitter";
+let lang="Wolof",tmp={};
+function show(t){$("scr").textContent=t}
+function ustart(){st="dial";tmp={};show("Composez le code puis Envoyer.\nEx. : *123#");$("uin").value="*123#"}
+function usend(){const v=$("uin").value.trim();$("uin").value="";
+ if(st=="dial"){if(v=="*123#"){st="menu";return show(M+"\n[Langue : "+lang+"]")}return show("Code inconnu. Essayez *123#")}
+ if(st=="menu"){
+  if(v=="1"){st="d1";return show("Diagnostic\nEnvoyez la photo par WhatsApp au 77 000 00 00 ou rendez-vous au BEL.\n1. Tomate  2. Oignon\n3. Arachide  0. Retour")}
+  if(v=="2"){st="r1";return show("Réserver\n1. Stockage\n2. Motoculteur\n3. Transport Louma\n0. Retour")}
+  if(v=="3"){st="p1";return show("Panne\n"+OUV.map((o,i)=>(i+1)+". "+o.n).slice(0,6).join("\n")+"\n0. Retour")}
+  if(v=="4"){lang=lang=="Wolof"?"Sérère":"Wolof";return show("Langue : "+lang+"\n\n"+M)}
+  if(v=="0"){st="dial";return show("Session terminée.")}
+  return show("Choix invalide.\n"+M)}
+ if(v=="0"){st="menu";return show(M)}
+ if(st=="d1"){const c={1:"Tomate",2:"Oignon",3:"Arachide"}[v];if(!c)return show("Choix invalide");const d=DIS[c][0];st="menu";return show(`${c} : si taches, suspicion de ${d[0]}.\nConseil : ${d[3]}\n\n0. Menu`)}
+ if(st=="r1"){const k={1:["stock",0],2:["mat",0],3:["trans",0]}[v];if(!k)return show("Choix invalide");tmp=k;st="r2";return show("Date de réservation ?\n1. Demain\n2. Dans 3 jours\n3. Jeudi (Louma)")}
+ if(st=="r2"){const n={1:1,2:3,3:4}[v];if(!n)return show("Choix invalide");const d=new Date(Date.now()+n*864e5).toISOString().slice(0,10),r={t:tmp[0],w:"Appel USSD 77 xxx xx xx",i:OPT[tmp[0]][0],d,q:100};
+   if(r.t=="mat"&&RES.some(x=>x.t=="mat"&&x.i==r.i&&x.d==r.d)){st="menu";return show("Matériel déjà réservé ce jour. Choisissez une autre date.\n\n"+M)}
+   RES.push(r);save("res",RES);log(`USSD : ${LAB[r.t]} ${r.i}`);st="menu";return show(`Réservé : ${r.i}\nLe ${d}\nSMS de confirmation envoyé.\n\n0. Menu`)}
+ if(st=="p1"){const o=OUV[+v-1];if(!o)return show("Choix invalide");o.s="panne";save("ouv",OUV);log(`USSD : panne ${o.n} (${o.v})`);st="menu";return show(`Panne signalée : ${o.n}.\nLe BEL et la Mairie sont alertés.\n\n0. Menu`)}
+}
+$("uin").onkeydown=e=>{if(e.key=="Enter")usend()};
+ustart();rRes();rOuv();
+</script>
+</body>
+</html>
